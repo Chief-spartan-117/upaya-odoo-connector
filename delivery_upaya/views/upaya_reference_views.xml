@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="upaya_location_view_list" model="ir.ui.view">
+        <field name="name">upaya.location.list</field>
+        <field name="model">upaya.location</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="hub_name"/>
+                <field name="area_count"/>
+                <field name="upaya_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="upaya_location_view_form" model="ir.ui.view">
+        <field name="name">upaya.location.form</field>
+        <field name="model">upaya.location</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="hub_name"/>
+                        <field name="upaya_id"/>
+                        <field name="active"/>
+                    </group>
+                    <field name="area_ids">
+                        <list><field name="name"/><field name="search_title"/><field name="upaya_id"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="upaya_location_action" model="ir.actions.act_window">
+        <field name="name">Upaya Locations</field>
+        <field name="res_model">upaya.location</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="upaya_area_view_list" model="ir.ui.view">
+        <field name="name">upaya.area.list</field>
+        <field name="model">upaya.area</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="search_title"/>
+                <field name="name"/>
+                <field name="location_id"/>
+                <field name="delivery_service"/>
+                <field name="cod_service"/>
+                <field name="upaya_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="upaya_area_action" model="ir.actions.act_window">
+        <field name="name">Upaya Areas</field>
+        <field name="res_model">upaya.area</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="upaya_product_category_view_list" model="ir.ui.view">
+        <field name="name">upaya.product.category.list</field>
+        <field name="model">upaya.product.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="upaya_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="upaya_product_category_action" model="ir.actions.act_window">
+        <field name="name">Upaya Product Categories</field>
+        <field name="res_model">upaya.product.category</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="upaya_webhook_log_view_list" model="ir.ui.view">
+        <field name="name">upaya.webhook.log.list</field>
+        <field name="model">upaya.webhook.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="result in ('error', 'invalid')"
+                  decoration-muted="result in ('duplicate', 'out_of_order', 'already_final', 'test')">
+                <field name="create_date"/>
+                <field name="update_type"/>
+                <field name="tracking_code"/>
+                <field name="status"/>
+                <field name="result" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="upaya_webhook_log_view_form" model="ir.ui.view">
+        <field name="name">upaya.webhook.log.form</field>
+        <field name="model">upaya.webhook.log</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <field name="create_date"/>
+                        <field name="carrier_id"/>
+                        <field name="update_type"/>
+                        <field name="tracking_code"/>
+                        <field name="status"/>
+                        <field name="result"/>
+                    </group>
+                    <field name="payload"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="upaya_webhook_log_action" model="ir.actions.act_window">
+        <field name="name">Upaya Webhook Log</field>
+        <field name="res_model">upaya.webhook.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

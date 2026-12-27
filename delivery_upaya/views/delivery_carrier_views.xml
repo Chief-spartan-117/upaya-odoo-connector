@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_delivery_carrier_form_upaya" model="ir.ui.view">
+        <field name="name">delivery.carrier.form.upaya</field>
+        <field name="model">delivery.carrier</field>
+        <field name="inherit_id" ref="delivery.view_delivery_carrier_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='destination']" position="before">
+                <page string="Upaya" name="upaya" invisible="delivery_type != 'upaya'">
+                    <group>
+                        <group string="Connection">
+                            <field name="prod_environment" string="Production"
+                                   help="Off = Upaya staging server (safe for testing). On = real orders and real pickups."/>
+                            <field name="upaya_api_key" password="True" groups="base.group_system"
+                                   required="delivery_type == 'upaya' and prod_environment"/>
+                            <field name="upaya_custom_base_url" groups="base.group_system"
+                                   placeholder="Leave empty (testing only)"/>
+                            <field name="upaya_service_type"/>
+                            <field name="upaya_default_category_id"/>
+                            <field name="upaya_default_weight"/>
+                        </group>
+                        <group string="Webhook (status updates from Upaya)" groups="base.group_system">
+                            <field name="upaya_webhook_url" widget="CopyClipboardChar"/>
+                            <field name="upaya_webhook_token" invisible="1"/>
+                            <field name="upaya_last_sync"/>
+                        </group>
+                    </group>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button name="action_upaya_test_connection" type="object" string="Test connection"
+                                class="btn-secondary"/>
+                        <button name="action_upaya_sync" type="object" string="Sync from Upaya"
+                                class="btn-secondary"/>
+                        <button name="action_upaya_register_webhook" type="object" string="Register webhook in Upaya"
+                                class="btn-secondary" groups="base.group_system"
+                                confirm="This REPLACES the webhook URL currently saved in your Upaya account. Continue?"/>
+                        <button name="action_upaya_regenerate_token" type="object" string="New webhook URL"
+                                class="btn-link" groups="base.group_system"
+                                confirm="The old webhook URL stops working immediately. Continue?"/>
+                    </div>
+                    <p class="text-muted mt-3">
+                        Upaya sends no signature with webhooks, so keep the webhook URL private.
+                        Webhooks are not retried, a scheduled job re-checks open orders every 6 hours.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

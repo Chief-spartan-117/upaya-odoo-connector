@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_upaya" model="ir.ui.view">
+        <field name="name">stock.picking.form.upaya</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='carrier_data']" position="after">
+                <group name="upaya_data" string="Upaya" invisible="delivery_type != 'upaya'">
+                    <field name="upaya_currency_id" invisible="1"/>
+                    <field name="upaya_tracking_code"/>
+                    <field name="upaya_status_label" string="Upaya Status"/>
+                    <field name="upaya_status_date"/>
+                    <field name="upaya_cod_amount" readonly="upaya_tracking_code"/>
+                    <field name="upaya_category_id" readonly="upaya_tracking_code"
+                           placeholder="Uses the delivery method's default"/>
+                    <field name="upaya_client_note" readonly="upaya_tracking_code"/>
+                    <field name="upaya_service_charge" invisible="not upaya_tracking_code"/>
+                    <field name="upaya_charge_status" invisible="not upaya_tracking_code"/>
+                    <field name="upaya_cod_settlement" invisible="not upaya_tracking_code"/>
+                    <button name="action_upaya_refresh" type="object" string="Refresh from Upaya"
+                            class="btn-secondary" invisible="not upaya_tracking_code"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_form_upaya_tracking" model="ir.ui.view">
+        <field name="name">stock.picking.form.upaya.tracking</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Upaya Tracking" name="upaya_tracking"
+                      invisible="delivery_type != 'upaya' or not upaya_tracking_code">
+                    <group>
+                        <field name="upaya_delivered_at"/>
+                    </group>
+                    <separator string="Timeline"/>
+                    <field name="upaya_event_ids" readonly="1">
+                        <list>
+                            <field name="event_at"/>
+                            <field name="status_label"/>
+                            <field name="activity_by"/>
+                            <field name="hub_name"/>
+                            <field name="activity_type" optional="hide"/>
+                            <field name="remarks"/>
+                        </list>
+                    </field>
+                    <separator string="Proof of pickup / delivery"/>
+                    <field name="upaya_proof_ids" readonly="1">
+                        <list>
+                            <field name="kind"/>
+                            <field name="media"/>
+                            <field name="url" widget="url"/>
+                        </list>
+                    </field>
+                    <p class="text-muted">
+                        Click <b>Refresh from Upaya</b> (Additional Info tab) to update. Finished orders are fetched
+                        automatically. Proof links are provided by Upaya and open on their server.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="vpicktree_view_tree_upaya" model="ir.ui.view">
+        <field name="name">stock.picking.list.upaya</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="upaya_status_label" string="Upaya" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_picking_internal_search_upaya" model="ir.ui.view">
+        <field name="name">stock.picking.search.upaya</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="upaya_tracking_code"/>
+            </field>
+        </field>
+    </record>
+</odoo>

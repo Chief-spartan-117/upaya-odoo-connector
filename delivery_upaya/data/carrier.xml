@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Created on STAGING with no API key: nothing can reach Upaya's production until you
+         tick "Production" and enter the production key on this delivery method. -->
+    <record id="delivery_carrier_upaya" model="delivery.carrier">
+        <field name="name">Upaya Courier</field>
+        <field name="delivery_type">upaya</field>
+        <field name="product_id" ref="delivery.product_product_delivery"/>
+        <field name="integration_level">rate_and_ship</field>
+        <field name="prod_environment" eval="False"/>
+    </record>
+</odoo>

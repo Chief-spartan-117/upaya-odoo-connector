@@ -1,0 +1,36 @@
+<section class="container">
+    <h1>Upaya Courier Connector</h1>
+    <p class="lead">Ship Odoo 19 delivery orders with Upaya, a courier in Nepal.</p>
+
+    <h2>Features</h2>
+    <ul>
+        <li>Live delivery rate quotes on sales orders</li>
+        <li>Upaya order created when you validate a delivery, with a check for existing orders first</li>
+        <li>Cash on delivery per delivery (0 to 500,000 NPR)</li>
+        <li>Status updates by webhook, plus a scheduled catch-up for missed ones</li>
+        <li>Tracking timeline and proof of pickup / delivery links on the delivery order</li>
+        <li>Starts on the Upaya staging server; you switch on production yourself</li>
+    </ul>
+
+    <h2>Requirements</h2>
+    <ul>
+        <li>Odoo 19 on your own server or Odoo.sh (not Odoo Online)</li>
+        <li>Apps: Inventory Delivery and Sales</li>
+        <li>An Upaya account and API key</li>
+        <li>NPR as the company currency</li>
+        <li>A public HTTPS address, for webhooks</li>
+    </ul>
+
+    <h2>Setup</h2>
+    <ol>
+        <li>Install the module.</li>
+        <li>Open Inventory &gt; Configuration &gt; Delivery Methods &gt; Upaya Courier, tab Upaya.</li>
+        <li>Enter your staging API key, then click Test connection and Sync from Upaya.</li>
+        <li>Choose a default product category.</li>
+        <li>Set the Upaya area and a 10-digit mobile number on each customer.</li>
+        <li>Click Register webhook in Upaya.</li>
+    </ol>
+
+    <h2>Limits</h2>
+    <p>The Upaya API cannot cancel orders. Raise a ticket in the Upaya portal to cancel.</p>
+</section>

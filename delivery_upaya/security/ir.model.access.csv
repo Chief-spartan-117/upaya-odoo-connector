@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_upaya_location_user,upaya.location user,model_upaya_location,base.group_user,1,0,0,0
+access_upaya_location_manager,upaya.location manager,model_upaya_location,stock.group_stock_manager,1,1,1,1
+access_upaya_area_user,upaya.area user,model_upaya_area,base.group_user,1,0,0,0
+access_upaya_area_manager,upaya.area manager,model_upaya_area,stock.group_stock_manager,1,1,1,1
+access_upaya_category_user,upaya.product.category user,model_upaya_product_category,base.group_user,1,0,0,0
+access_upaya_category_manager,upaya.product.category manager,model_upaya_product_category,stock.group_stock_manager,1,1,1,1
+access_upaya_webhook_log_manager,upaya.webhook.log manager,model_upaya_webhook_log,stock.group_stock_manager,1,0,0,1
+access_upaya_tracking_event_user,upaya.tracking.event user,model_upaya_tracking_event,stock.group_stock_user,1,0,0,0
+access_upaya_tracking_event_manager,upaya.tracking.event manager,model_upaya_tracking_event,stock.group_stock_manager,1,1,1,1
+access_upaya_proof_user,upaya.proof user,model_upaya_proof,stock.group_stock_user,1,0,0,0
+access_upaya_proof_manager,upaya.proof manager,model_upaya_proof,stock.group_stock_manager,1,1,1,1

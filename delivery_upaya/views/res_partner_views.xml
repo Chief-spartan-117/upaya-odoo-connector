@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_upaya" model="ir.ui.view">
+        <field name="name">res.partner.form.upaya</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <field name="upaya_area_id" options="{'no_create': True}"
+                       domain="[('delivery_service', '=', True)]"/>
+                <field name="upaya_landmark"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

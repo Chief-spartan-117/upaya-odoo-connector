@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_upaya_config" name="Upaya" parent="stock.menu_stock_config_settings"
+              groups="stock.group_stock_manager" sequence="95"/>
+    <menuitem id="menu_upaya_locations" name="Locations" parent="menu_upaya_config"
+              action="upaya_location_action" sequence="10"/>
+    <menuitem id="menu_upaya_areas" name="Areas" parent="menu_upaya_config"
+              action="upaya_area_action" sequence="20"/>
+    <menuitem id="menu_upaya_categories" name="Product Categories" parent="menu_upaya_config"
+              action="upaya_product_category_action" sequence="30"/>
+    <menuitem id="menu_upaya_webhook_log" name="Webhook Log" parent="menu_upaya_config"
+              action="upaya_webhook_log_action" sequence="40"/>
+</odoo>
